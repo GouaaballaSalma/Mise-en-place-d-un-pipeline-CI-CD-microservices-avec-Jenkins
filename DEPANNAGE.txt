@@ -1,0 +1,103 @@
+# =====================================================
+# CHECK-LIST DE DÉPANNAGE - TP CI/CD
+# =====================================================
+
+## PROBLÈME : Jenkins ne démarre pas
+--------------------------------------
+Causes possibles :
+- Port 8080 déjà utilisé
+- Java non trouvé
+
+Solutions :
+1. Changer le port dans jenkins.xml
+2. Vérifier JAVA_HOME : echo %JAVA_HOME%
+3. Relancer le service : net stop jenkins && net start jenkins
+
+## PROBLÈME : SonarQube inaccessible
+--------------------------------------
+Causes possibles :
+- Conteneur non démarré
+- Port 9999 occupé
+
+Solutions :
+1. Vérifier : docker ps | findstr sonar
+2. Logs : docker logs sonarqube
+3. Redémarrer : docker compose -f sonarqube-compose.yml restart
+
+## PROBLÈME : Analyse SonarQube échoue
+--------------------------------------
+Causes possibles :
+- Nom du serveur incorrect
+- Token invalide
+
+Solutions :
+1. Vérifier que le nom dans Jenkins = nom dans withSonarQubeEnv()
+   Ex: withSonarQubeEnv('SonarQube-Car') → Serveur nommé "SonarQube-Car"
+2. Régénérer le token dans SonarQube
+3. Reconfigurer le credential dans Jenkins
+
+## PROBLÈME : Webhook GitHub ne déclenche pas le build
+--------------------------------------
+Causes possibles :
+- URL Ngrok changée (plan gratuit)
+- Mauvais endpoint
+
+Solutions :
+1. Relancer ngrok et mettre à jour l'URL dans GitHub
+2. Vérifier l'URL : https://xxx.ngrok-free.app/github-webhook/
+3. Vérifier dans GitHub → Webhooks → Recent Deliveries (code 200 = OK)
+
+## PROBLÈME : Build Maven échoue
+--------------------------------------
+Causes possibles :
+- Maven non configuré
+- Nom Maven incorrect
+
+Solutions :
+1. Manage Jenkins → Tools → Vérifier installation Maven
+2. Le nom doit être exactement : maven
+3. Vérifier accès réseau (téléchargement dépendances)
+
+## PROBLÈME : Docker Compose échoue dans Jenkins
+--------------------------------------
+Causes possibles :
+- Docker non accessible par Jenkins
+- Chemin deploy/ incorrect
+
+Solutions :
+1. Ajouter Jenkins au groupe docker
+2. Vérifier que Docker Desktop est lancé
+3. Tester manuellement : docker ps
+
+## PROBLÈME : Services ne démarrent pas
+--------------------------------------
+Causes possibles :
+- Ports déjà utilisés
+- Eureka non démarré en premier
+
+Solutions :
+1. Vérifier les ports : netstat -an | findstr "8761 8081 8082 8888"
+2. Ordre de démarrage : Eureka → Gateway → Services
+3. Logs : docker compose logs -f
+
+## COMMANDES UTILES
+--------------------------------------
+# Vérifier les conteneurs
+docker ps
+
+# Logs d'un service
+docker compose logs -f car-service
+
+# Reconstruire tout
+docker compose down
+docker compose up -d --build
+
+# Tester un service
+curl http://localhost:8081/cars
+curl http://localhost:8082/clients
+
+# Vérifier Jenkins
+http://localhost:8080
+
+# Vérifier SonarQube
+http://localhost:9999

@@ -1,0 +1,66 @@
+# =====================================================
+# CAPTURES D'ÉCRAN À FOURNIR - TP JENKINS CI/CD
+# =====================================================
+
+## 1. Installation Jenkins
+--------------------------------------
+- [ ] jenkins_install_localSystem.png    → Choix LocalSystem
+- [ ] jenkins_install_port.png           → Test du port
+- [ ] jenkins_install_jdk.png            → Configuration JDK
+
+## 2. Configuration Jenkins Tools
+--------------------------------------
+- [ ] jenkins_tools_maven.png            → Configuration Maven
+- [ ] jenkins_tools_sonarscanner.png     → Configuration SonarQube Scanner
+
+## 3. SonarQube
+--------------------------------------
+- [ ] sonarqube_docker_ps.png            → docker ps montrant SonarQube
+- [ ] sonarqube_projets.png              → Projets car et client créés
+- [ ] sonarqube_tokens.png               → Tokens générés
+
+## 4. Configuration SonarQube dans Jenkins
+--------------------------------------
+- [ ] jenkins_system_sonarqube.png       → Serveurs SonarQube configurés
+- [ ] jenkins_sonarqube_car.png          → Serveur SonarQube-Car
+- [ ] jenkins_sonarqube_client.png       → Serveur SonarQube-Client
+
+## 5. Ngrok
+--------------------------------------
+- [ ] ngrok_authtoken.png                → Configuration authtoken
+- [ ] ngrok_tunnel.png                   → Tunnel HTTP actif
+- [ ] ngrok_url.png                      → URL publique
+
+## 6. GitHub Webhook
+--------------------------------------
+- [ ] github_webhook_config.png          → Configuration webhook
+- [ ] github_webhook_deliveries.png      → Recent Deliveries (code 200)
+
+## 7. Job Pipeline Jenkins
+--------------------------------------
+- [ ] jenkins_job_creation.png           → Création du job Pipeline
+- [ ] jenkins_job_github.png             → Configuration GitHub project
+- [ ] jenkins_job_trigger.png            → GitHub hook trigger coché
+- [ ] jenkins_job_pipeline.png           → Script Pipeline
+
+## 8. Exécution du Pipeline
+--------------------------------------
+- [ ] jenkins_build_stages.png           → Stages du pipeline (vue graphique)
+- [ ] jenkins_build_console.png          → Console Output
+- [ ] jenkins_build_success.png          → Build réussi
+
+## 9. Résultats SonarQube
+--------------------------------------
+- [ ] sonarqube_car_analysis.png         → Analyse projet car
+- [ ] sonarqube_client_analysis.png      → Analyse projet client
+- [ ] sonarqube_dashboard.png            → Dashboard global
+
+## 10. Déploiement Docker
+--------------------------------------
+- [ ] docker_ps_services.png             → Conteneurs microservices
+- [ ] services_health.png                → curl actuator/health
+
+## 11. Test Webhook Automatique
+--------------------------------------
+- [ ] git_push.png                       → Commit et push
+- [ ] jenkins_auto_build.png             → Build déclenché automatiquement

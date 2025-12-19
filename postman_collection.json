@@ -1,0 +1,178 @@
+{
+  "info": {
+    "name": "TP Jenkins CI/CD - Microservices",
+    "description": "Collection Postman pour tester les microservices",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Eureka Server",
+      "item": [
+        {
+          "name": "Health Check",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:8761/actuator/health"
+          }
+        },
+        {
+          "name": "Eureka Dashboard",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:8761/"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Gateway",
+      "item": [
+        {
+          "name": "Health Check",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:8888/actuator/health"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Car Service",
+      "item": [
+        {
+          "name": "Health Check",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:8081/actuator/health"
+          }
+        },
+        {
+          "name": "Get All Cars",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:8081/cars"
+          }
+        },
+        {
+          "name": "Get Car by ID",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:8081/cars/1"
+          }
+        },
+        {
+          "name": "Create Car",
+          "request": {
+            "method": "POST",
+            "url": "http://localhost:8081/cars",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"brand\": \"BMW\",\n  \"model\": \"X5\",\n  \"year\": 2023,\n  \"clientId\": 1\n}"
+            }
+          }
+        },
+        {
+          "name": "Delete Car",
+          "request": {
+            "method": "DELETE",
+            "url": "http://localhost:8081/cars/1"
+          }
+        },
+        {
+          "name": "Get Cars with Clients (Feign)",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:8081/cars-with-client"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Client Service",
+      "item": [
+        {
+          "name": "Health Check",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:8082/actuator/health"
+          }
+        },
+        {
+          "name": "Get All Clients",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:8082/clients"
+          }
+        },
+        {
+          "name": "Get Client by ID",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:8082/clients/1"
+          }
+        },
+        {
+          "name": "Create Client",
+          "request": {
+            "method": "POST",
+            "url": "http://localhost:8082/clients",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Nouveau Client\",\n  \"email\": \"nouveau@example.com\",\n  \"phone\": \"0612345678\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Delete Client",
+          "request": {
+            "method": "DELETE",
+            "url": "http://localhost:8082/clients/1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Via Gateway",
+      "item": [
+        {
+          "name": "Get Cars via Gateway",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:8888/cars"
+          }
+        },
+        {
+          "name": "Get Clients via Gateway",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:8888/clients"
+          }
+        }
+      ]
+    },
+    {
+      "name": "SonarQube",
+      "item": [
+        {
+          "name": "System Status",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:9999/api/system/status"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,113 @@
+# =====================================================
+# GUIDE DE CONFIGURATION JENKINS - TP CI/CD
+# =====================================================
+
+## ÉTAPE 1 : Installation Jenkins
+--------------------------------------
+1. Télécharger Jenkins depuis https://www.jenkins.io/download/
+2. Installer avec les options :
+   - Type de service : LocalSystem
+   - Port : 8080 (ou autre si occupé)
+   - Chemin JDK : C:\Program Files\Java\jdk-17 (exemple)
+
+## ÉTAPE 2 : Configuration Maven dans Jenkins
+--------------------------------------
+1. Aller dans : Manage Jenkins → Tools
+2. Section "Maven installations" :
+   - Nom : maven  (IMPORTANT: ce nom exact)
+   - MAVEN_HOME : C:\apache-maven-3.x.x (ou cocher "Install automatically")
+3. Sauvegarder
+
+## ÉTAPE 3 : Installation des plugins
+--------------------------------------
+Aller dans : Manage Jenkins → Plugins → Available plugins
+Installer :
+- SonarQube Scanner
+- Docker Pipeline
+- GitHub Integration
+
+## ÉTAPE 4 : Configuration SonarQube Scanner
+--------------------------------------
+1. Aller dans : Manage Jenkins → Tools
+2. Section "SonarQube Scanner installations" :
+   - Nom : SonarScanner
+   - Cocher "Install automatically"
+3. Sauvegarder
+
+## ÉTAPE 5 : Démarrer SonarQube
+--------------------------------------
+Exécuter :
+    docker compose -f sonarqube-compose.yml up -d
+
+Accès : http://localhost:9999
+Identifiants par défaut : admin / admin
+
+## ÉTAPE 6 : Créer les projets SonarQube
+--------------------------------------
+1. Se connecter à http://localhost:9999
+2. Créer projet "car" → Générer un token → Copier le token
+3. Créer projet "client" → Générer un token → Copier le token
+
+## ÉTAPE 7 : Configuration SonarQube dans Jenkins
+--------------------------------------
+1. Aller dans : Manage Jenkins → System
+2. Section "SonarQube servers" :
+   
+   Serveur 1 :
+   - Nom : SonarQube-Car
+   - URL : http://localhost:9999
+   - Token : (ajouter credential avec le token du projet car)
+   
+   Serveur 2 :
+   - Nom : SonarQube-Client
+   - URL : http://localhost:9999
+   - Token : (ajouter credential avec le token du projet client)
+
+3. Sauvegarder
+
+## ÉTAPE 8 : Configuration Ngrok
+--------------------------------------
+1. Créer un compte sur https://ngrok.com
+2. Télécharger ngrok
+3. Configurer le token :
+    ngrok config add-authtoken VOTRE_TOKEN
+4. Lancer le tunnel :
+    ngrok http http://localhost:8080
+
+5. Copier l'URL publique (ex: https://xxxx.ngrok-free.app)
+
+## ÉTAPE 9 : Configuration Webhook GitHub
+--------------------------------------
+1. Aller sur votre dépôt GitHub → Settings → Webhooks
+2. Add webhook :
+   - Payload URL : https://VOTRE_URL_NGROK/github-webhook/
+   - Content type : application/json
+   - Events : Just the push event
+3. Sauvegarder
+
+## ÉTAPE 10 : Créer le Job Pipeline Jenkins
+--------------------------------------
+1. Dashboard → New Item
+2. Nom : microservices-cicd
+3. Type : Pipeline
+4. Configuration :
+   - Cocher "GitHub project" → URL du dépôt
+   - Build Triggers : Cocher "GitHub hook trigger for GITScm polling"
+   - Pipeline : Pipeline script → Coller le contenu du Jenkinsfile
+5. Sauvegarder
+
+## ÉTAPE 11 : Lancer le premier build
+--------------------------------------
+1. Cliquer sur "Build Now"
+2. Surveiller la Console Output
+3. Vérifier que tous les stages passent en vert
+
+## VÉRIFICATIONS FINALES
+--------------------------------------
+- SonarQube : http://localhost:9999 → Projets car et client analysés
+- Docker : docker ps → Conteneurs microservices démarrés
+- Services :
+    curl http://localhost:8761/actuator/health  # Eureka
+    curl http://localhost:8888/actuator/health  # Gateway
+    curl http://localhost:8081/actuator/health  # Car
+    curl http://localhost:8082/actuator/health  # Client

@@ -1,0 +1,104 @@
+# =====================================================
+# RAPPORT TP JENKINS CI/CD - MICROSERVICES
+# =====================================================
+
+## Informations
+--------------------------------------
+Étudiant : [Votre Nom]
+Date     : [Date]
+Module   : DevOps / CI-CD
+
+## 1. Introduction
+--------------------------------------
+Ce TP a pour objectif de mettre en place un pipeline CI/CD complet
+pour une architecture microservices utilisant :
+- Jenkins comme serveur d'intégration continue
+- SonarQube pour l'analyse de qualité du code
+- Docker pour la conteneurisation
+- GitHub pour le versioning et les webhooks
+
+## 2. Architecture du Projet
+--------------------------------------
+Le projet est composé de 4 microservices :
+- Eureka Server (port 8761) : Service de découverte
+- Gateway (port 8888) : Point d'entrée API
+- Car Service (port 8081) : Gestion des voitures
+- Client Service (port 8082) : Gestion des clients
+
+## 3. Technologies Utilisées
+--------------------------------------
+- Java 17
+- Spring Boot 3.2.0
+- Spring Cloud 2023.0.0
+- Maven 3.x
+- Docker & Docker Compose
+- Jenkins
+- SonarQube
+- Ngrok
+
+## 4. Pipeline CI/CD
+--------------------------------------
+Le pipeline Jenkins exécute les étapes suivantes :
+
+1. Clonage du dépôt GitHub
+2. Build parallèle des 4 microservices (Maven)
+3. Analyse SonarQube parallèle (Car et Client)
+4. Déploiement Docker Compose
+
+Avantages du parallélisme :
+- Réduction du temps de build
+- Optimisation des ressources
+
+## 5. Configuration Réalisée
+--------------------------------------
+### 5.1 Jenkins
+- Installation en mode LocalSystem
+- Configuration Maven (nom: maven)
+- Configuration SonarQube Scanner
+- Intégration GitHub
+
+### 5.2 SonarQube
+- Déploiement via Docker Compose
+- Création des projets car et client
+- Génération des tokens d'authentification
+
+### 5.3 GitHub
+- Configuration du webhook
+- Déclenchement automatique sur push
+
+## 6. Résultats
+--------------------------------------
+### 6.1 Build Maven
+- Car Service : SUCCESS
+- Client Service : SUCCESS
+- Gateway : SUCCESS
+- Eureka Server : SUCCESS
+
+### 6.2 Analyse SonarQube
+- Projet car : [Bugs, Vulnérabilités, Code Smells]
+- Projet client : [Bugs, Vulnérabilités, Code Smells]
+
+### 6.3 Déploiement Docker
+- Tous les conteneurs sont en état "Up"
+- Services accessibles via actuator/health
+
+## 7. Problèmes Rencontrés et Solutions
+--------------------------------------
+1. [Problème 1] : [Solution appliquée]
+2. [Problème 2] : [Solution appliquée]
+
+## 8. Conclusion
+--------------------------------------
+Ce TP a permis de mettre en pratique les concepts de CI/CD
+avec une architecture microservices. Le pipeline automatise
+entièrement le processus de build, test et déploiement,
+garantissant ainsi une livraison continue et fiable.
+
+## 9. Captures d'Écran
+--------------------------------------
+Voir le dossier preuves/ pour les captures :
+- Installation Jenkins
+- Configuration SonarQube
+- Exécution du pipeline
+- Résultats d'analyse
+- Déploiement Docker
